@@ -35,6 +35,10 @@ button:disabled{opacity:.5}
 .rw-item button{width:auto;padding:0 18px;margin:0}
 .used{background:var(--ok);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;text-align:right;line-height:1.4}
 .used b{font-size:16px;display:block}
+.tick{display:block;margin-top:4px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.tick .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.15}}
+.used.old{background:var(--mute)}
 .modal{position:fixed;inset:0;background:rgba(20,25,45,.6);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
 .modal .box{max-width:400px;width:100%}
@@ -118,11 +122,24 @@ function render(c){
   $('rewards').innerHTML = list.map(function(r){
     var right = r.state==='未使用'
       ? '<button data-id="'+esc(r.id)+'" data-name="'+esc(r.name)+'">使う</button>'
-      : '<div class="used"><b>使用済み</b>'+esc(r.used)+'</div>';
+      : '<div class="used"><b>使用済み</b>'+esc(r.used)+(r.usedMs?'<span class="tick" data-ms="'+Number(r.usedMs)+'"></span>':'')+'</div>';
     return '<div class="rw-item"><div><div class="rw-name">'+esc(r.name)+'</div><div class="rw-sub">'+esc(r.got)+' に獲得</div></div>'+right+'</div>';
   }).join('');
+  tick();
 }
 
+
+function pad2(n){ return (n<10?'0':'')+n; }
+function tick(){
+  var now=new Date(), els=document.querySelectorAll('.tick');
+  for(var i=0;i<els.length;i++){
+    var el=els[i], sec=Math.max(0,Math.floor((now.getTime()-Number(el.getAttribute('data-ms')))/1000)), box=el.parentNode;
+    if(sec>=600){ el.innerHTML='使ってから10分以上たっています'; box.classList.add('old'); continue; }
+    box.classList.remove('old');
+    el.innerHTML='<span class="dot"></span>使ってから '+Math.floor(sec/60)+'分'+pad2(sec%60)+'秒<br>いま '+pad2(now.getHours())+':'+pad2(now.getMinutes())+':'+pad2(now.getSeconds());
+  }
+}
+setInterval(tick,1000);
 function load(){
   call('card', {k: KEY}, function(res){
     if(!res.ok){ store('mkpt',''); show('login'); msg($('loginMsg'),res.msg); return; }
