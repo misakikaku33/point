@@ -130,7 +130,7 @@ function render(c){
   $('stamps').innerHTML = h;
   var hs = c.history||[];
   $('hist').innerHTML = hs.length ? hs.map(function(x){
-    return '<li><span class="d">'+esc(md(x.date))+'</span><span class="k">'+esc(x.kind)+'</span><span>'+esc(x.name)+'</span></li>';
+    return '<li><span class="d">'+esc(md(x.date))+'</span><span class="k">'+esc(x.kind)+'</span><span>'+esc(x.name===x.kind?'':x.name)+'</span></li>';
   }).join('') : '<li class="hint">まだ記録はありません</li>';
   $('meta').textContent = c.lastVisit ? ('最後の来場：'+c.lastVisit+'　有効期限：'+c.expire+'まで（来場で延長）') : 'まだ来場の記録はありません';
   var list = c.rewards.filter(function(r){ return r.state==='未使用' || r.state==='使用済み'; });
