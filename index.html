@@ -17,7 +17,13 @@ h2{font-size:16px;margin:0 0 10px;color:var(--navy)}
 .big small{font-size:16px;font-weight:400;color:var(--mute)}
 .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
 .st{aspect-ratio:1;border-radius:50%;border:2px dashed #b9c0d4;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute);position:relative}
-.st.on{background:var(--navy);border:2px solid var(--navy);color:#fff;font-weight:700}
+.st.on{background:var(--navy);border:2px solid var(--navy);color:#fff;font-weight:700;flex-direction:column;line-height:1.1}
+.st small{font-size:10px;font-weight:400;opacity:.85}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #e6e9f2;font-size:14px}
+.hist li:last-child{border-bottom:0}
+.hist .d{color:var(--mute);min-width:42px}
+.hist .k{color:var(--navy);font-weight:700;min-width:64px;font-size:12px;padding-top:2px}
 .st.rw::after{content:attr(data-r);position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold);white-space:nowrap;font-weight:700}
 .meta{font-size:13px;color:var(--mute);margin-top:22px}
 input{width:100%;font-size:22px;padding:12px;border:2px solid #c9cfdf;border-radius:10px;letter-spacing:.3em;text-align:center}
@@ -79,6 +85,10 @@ button:disabled{opacity:.5}
       <div id="rewards"></div>
       <div id="rwMsg" class="msg"></div>
     </div>
+    <div class="box">
+      <h2>参加の記録</h2>
+      <ul class="hist" id="hist"></ul>
+    </div>
     <p class="hint">このページをブックマークやホーム画面に追加しておくと便利です。</p>
   </section>
 </main>
@@ -109,13 +119,19 @@ function show(id){ ['loading','login','card'].forEach(function(x){ $(x).classLis
 function msg(el,text,ok){ el.textContent=text||''; el.className='msg '+(ok?'ok':'err'); }
 function fail(el){ return function(e){ msg(el,'通信エラーが起きました。もう一度お試しください'); }; }
 
+function md(d){ var p=String(d).split('-'); return p.length===3 ? Number(p[1])+'/'+Number(p[2]) : d; }
 function render(c){
   $('pt').textContent = c.pt;
   var rwAt = {}; CFG.rewards.forEach(function(r){ rwAt[r.pt]=r.name; });
   var h=''; for(var i=1;i<=CFG.cycle;i++){
-    h += '<div class="st'+(i<=c.pt?' on':'')+(rwAt[i]?' rw':'')+'" data-r="'+esc(rwAt[i]||'')+'">'+i+'</div>';
+    var sd = (c.stampDates||[])[i-1];
+    h += '<div class="st'+(i<=c.pt?' on':'')+(rwAt[i]?' rw':'')+'" data-r="'+esc(rwAt[i]||'')+'">'+i+(i<=c.pt&&sd?'<small>'+esc(md(sd))+'</small>':'')+'</div>';
   }
   $('stamps').innerHTML = h;
+  var hs = c.history||[];
+  $('hist').innerHTML = hs.length ? hs.map(function(x){
+    return '<li><span class="d">'+esc(md(x.date))+'</span><span class="k">'+esc(x.kind)+'</span><span>'+esc(x.name)+'</span></li>';
+  }).join('') : '<li class="hint">まだ記録はありません</li>';
   $('meta').textContent = c.lastVisit ? ('最後の来場：'+c.lastVisit+'　有効期限：'+c.expire+'まで（来場で延長）') : 'まだ来場の記録はありません';
   var list = c.rewards.filter(function(r){ return r.state==='未使用' || r.state==='使用済み'; });
   if(!list.length){ $('rewards').innerHTML='<p class="hint">2pt・5pt・8ptで特典がもらえます。</p>'; return; }
