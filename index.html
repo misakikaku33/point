@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ミサキカク毎週公演 ポイントカード</title>
+<style>
+:root{--navy:#1f2a4d;--navy2:#2e3d6b;--pale:#eef1f8;--ink:#1b1e27;--mute:#5d6375;--gold:#c9a227;--ok:#1f7a4d;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.6 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:19px;letter-spacing:.02em}
+header p{margin:2px 0 0;font-size:13px;opacity:.8}
+main{max-width:480px;margin:0 auto;padding:16px}
+.box{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:16px;margin:0 0 10px;color:var(--navy)}
+.big{font-size:40px;font-weight:700;color:var(--navy);line-height:1}
+.big small{font-size:16px;font-weight:400;color:var(--mute)}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed #b9c0d4;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute);position:relative}
+.st.on{background:var(--navy);border:2px solid var(--navy);color:#fff;font-weight:700}
+.st.rw::after{content:attr(data-r);position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold);white-space:nowrap;font-weight:700}
+.meta{font-size:13px;color:var(--mute);margin-top:22px}
+input{width:100%;font-size:22px;padding:12px;border:2px solid #c9cfdf;border-radius:10px;letter-spacing:.3em;text-align:center}
+input[type=email]{font-size:16px;letter-spacing:0;text-align:left}
+input:focus{outline:none;border-color:var(--navy)}
+button{width:100%;min-height:48px;margin-top:10px;font-size:16px;font-weight:700;border:0;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer}
+button.sub{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+button:disabled{opacity:.5}
+.msg{margin-top:10px;font-size:14px;min-height:1em}
+.msg.ok{color:var(--ok);font-weight:700}.msg.err{color:var(--err)}
+.rw-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #e4e7ef}
+.rw-item:first-child{border-top:0}
+.rw-name{font-weight:700;font-size:18px}
+.rw-sub{font-size:12px;color:var(--mute)}
+.rw-item button{width:auto;padding:0 18px;margin:0}
+.used{background:var(--ok);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;text-align:right;line-height:1.4}
+.used b{font-size:16px;display:block}
+.modal{position:fixed;inset:0;background:rgba(20,25,45,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal .box{max-width:400px;width:100%}
+.hint{font-size:13px;color:var(--mute)}
+.hide{display:none}
+</style></head>
+<body>
+<header><h1>ミサキカク毎週公演</h1><p>ポイントカード</p></header>
+<main>
+  <div id="loading" class="box">読み込み中…</div>
+
+  <section id="login" class="hide">
+    <div class="box">
+      <h2>はじめての方・リンクをなくした方</h2>
+      <p class="hint">メールアドレスを入れると、あなた専用のリンクが届きます。リンクは何度でも使えるので、メールは消さずに残してください。</p>
+      <input type="email" id="email" placeholder="example@mail.com" autocomplete="email">
+      <button id="sendBtn">リンクを送る</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+  </section>
+
+  <section id="card" class="hide">
+    <div class="box">
+      <h2>今のポイント</h2>
+      <div class="big"><span id="pt">0</span> <small>/ 8 pt</small></div>
+      <div class="stamps" id="stamps"></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="box">
+      <h2>今日のコードを入れる</h2>
+      <p class="hint">受付の掲示にある数字を入れてください。入れられるのは公演当日中だけです。</p>
+      <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="off">
+      <button id="codeBtn">ポイントをもらう</button>
+      <div id="codeMsg" class="msg"></div>
+    </div>
+    <div class="box">
+      <h2>特典</h2>
+      <div id="rewards"></div>
+      <div id="rwMsg" class="msg"></div>
+    </div>
+    <p class="hint">このページをブックマークやホーム画面に追加しておくと便利です。</p>
+  </section>
+</main>
+
+<div class="modal" id="modal"><div class="box">
+  <h2>特典を使いますか？</h2>
+  <p><b id="mName"></b></p>
+  <p class="hint">必ず<b>受付の前で</b>押してください。押すと元に戻せません。</p>
+  <button id="mYes">使う</button><button class="sub" id="mNo">やめる</button>
+</div></div>
+
+<script>
+(function(){
+var CFG = {"rewards":[{"pt":2,"name":"700円引き"},{"pt":5,"name":"1,000円引き"},{"pt":8,"name":"1,500円引き"}],"cycle":8,"digits":6};
+var KEY = '';
+var API = 'https://script.google.com/macros/s/AKfycbzPxPtsatEQF8SVptnBtMrdV3PcBm2WSf1kfAT2t1RvY8fXOlnUXrbhVcaa3M38Qrlpyw/exec';
+function call(action, params, ok, ng){
+  var q = '?api=' + encodeURIComponent(action);
+  Object.keys(params).forEach(function(k){ q += '&' + k + '=' + encodeURIComponent(params[k]); });
+  fetch(API + q, { method: 'GET', credentials: 'omit', redirect: 'follow' })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(ok).catch(ng);
+}
+var $ = function(id){ return document.getElementById(id); };
+function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function show(id){ ['loading','login','card'].forEach(function(x){ $(x).classList.toggle('hide', x!==id); }); }
+function msg(el,text,ok){ el.textContent=text||''; el.className='msg '+(ok?'ok':'err'); }
+function fail(el){ return function(e){ msg(el,'通信エラーが起きました。もう一度お試しください'); }; }
+
+function render(c){
+  $('pt').textContent = c.pt;
+  var rwAt = {}; CFG.rewards.forEach(function(r){ rwAt[r.pt]=r.name; });
+  var h=''; for(var i=1;i<=CFG.cycle;i++){
+    h += '<div class="st'+(i<=c.pt?' on':'')+(rwAt[i]?' rw':'')+'" data-r="'+esc(rwAt[i]||'')+'">'+i+'</div>';
+  }
+  $('stamps').innerHTML = h;
+  $('meta').textContent = c.lastVisit ? ('最後の来場：'+c.lastVisit+'　有効期限：'+c.expire+'まで（来場で延長）') : 'まだ来場の記録はありません';
+  var list = c.rewards.filter(function(r){ return r.state==='未使用' || r.state==='使用済み'; });
+  if(!list.length){ $('rewards').innerHTML='<p class="hint">2pt・5pt・8ptで特典がもらえます。</p>'; return; }
+  $('rewards').innerHTML = list.map(function(r){
+    var right = r.state==='未使用'
+      ? '<button data-id="'+esc(r.id)+'" data-name="'+esc(r.name)+'">使う</button>'
+      : '<div class="used"><b>使用済み</b>'+esc(r.used)+'</div>';
+    return '<div class="rw-item"><div><div class="rw-name">'+esc(r.name)+'</div><div class="rw-sub">'+esc(r.got)+' に獲得</div></div>'+right+'</div>';
+  }).join('');
+}
+
+function load(){
+  call('card', {k: KEY}, function(res){
+    if(!res.ok){ store('mkpt',''); show('login'); msg($('loginMsg'),res.msg); return; }
+    show('card'); render(res.card);
+  }, function(){ show('login'); msg($('loginMsg'),'通信エラーが起きました'); });
+}
+
+$('sendBtn').addEventListener('click', function(){
+  var b=this; b.disabled=true; msg($('loginMsg'),'送信中…',true);
+  call('link', {email: $('email').value}, function(res){ b.disabled=false; msg($('loginMsg'),res.msg,res.ok); },
+    function(e){ b.disabled=false; fail($('loginMsg'))(e); });
+});
+
+$('codeBtn').addEventListener('click', function(){
+  var b=this, code=$('code').value.replace(/\D/g,'');
+  if(code.length!==CFG.digits){ msg($('codeMsg'),CFG.digits+'桁の数字を入れてください'); return; }
+  b.disabled=true; msg($('codeMsg'),'確認中…',true);
+  call('code', {k: KEY, code: code}, function(res){
+    b.disabled=false; msg($('codeMsg'),res.msg,res.ok);
+    if(res.ok){ $('code').value=''; render(res.card); }
+  }, function(e){ b.disabled=false; fail($('codeMsg'))(e); });
+});
+
+var pending='';
+$('rewards').addEventListener('click', function(e){
+  var b=e.target.closest('button[data-id]'); if(!b) return;
+  pending=b.getAttribute('data-id'); $('mName').textContent=b.getAttribute('data-name');
+  $('modal').classList.add('show');
+});
+$('mNo').addEventListener('click', function(){ $('modal').classList.remove('show'); });
+$('mYes').addEventListener('click', function(){
+  var b=this; b.disabled=true;
+  call('use', {k: KEY, r: pending}, function(res){
+    b.disabled=false; $('modal').classList.remove('show'); msg($('rwMsg'),res.msg,res.ok);
+    if(res.ok) render(res.card);
+  }, function(e){ b.disabled=false; $('modal').classList.remove('show'); fail($('rwMsg'))(e); });
+});
+
+(function(){
+  var k = new URLSearchParams(location.search).get('k') || '';
+  if(k){ store('mkpt',k); try{ history.replaceState(null,'',location.pathname); }catch(e){} } else { k = store('mkpt') || ''; }
+  KEY = k;
+  if(!KEY){ show('login'); return; }
+  load();
+})();
+})();
+</script>
+</body></html>
