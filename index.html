@@ -70,12 +70,15 @@ button.wait{background:#2a2d38;color:var(--sub);font-size:12px;font-weight:500}
 .hint{font-size:11px;color:var(--sub)}
 .foot{font-size:11px;color:var(--sub);text-align:center}
 .hide{display:none}
+.foot a{color:var(--sub)}
+.notice{margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){.st.pop,.st.shine,.st.shine::after,.toast,.tick .dot{animation:none}}
 </style></head>
 <body>
 <header><div class="brand gold">MISAKIKAKU MEMBERS</div><p>ミサキカク毎週公演 ポイントカード</p></header>
 <main>
   <div id="loading" class="box">読み込み中…</div>
+  <div id="notice" class="box notice hide"></div>
 
   <section id="login" class="hide">
     <div class="box">
@@ -113,8 +116,17 @@ button.wait{background:#2a2d38;color:var(--sub);font-size:12px;font-weight:500}
       <ul class="hist" id="hist"></ul>
     </div>
     <p class="foot">このページをブックマークやホーム画面に追加しておくと便利です。</p>
+    <p class="foot"><a href="#" id="chgLink">メールアドレスを変更する</a></p>
   </section>
 </main>
+
+<div class="modal" id="chgModal"><div class="box">
+  <h2>メールアドレスを変更する</h2>
+  <p class="hint">新しいアドレスに確認メールが届きます。メールのリンクを開くと変更が完了します。今のポイントやリンクはそのまま使えます。</p>
+  <input type="email" id="newEmail" placeholder="new@mail.com" autocomplete="email">
+  <button id="chgBtn">確認メールを送る</button><button class="sub" id="chgNo">閉じる</button>
+  <div id="chgMsg" class="msg"></div>
+</div></div>
 
 <div class="modal" id="modal"><div class="box">
   <h2>特典を使いますか？</h2>
@@ -222,6 +234,13 @@ $('rewards').addEventListener('click', function(e){
   pending=b.getAttribute('data-id'); $('mName').textContent=b.getAttribute('data-name');
   $('modal').classList.add('show');
 });
+$('chgLink').addEventListener('click', function(e){ e.preventDefault(); msg($('chgMsg'),''); $('chgModal').classList.add('show'); });
+$('chgNo').addEventListener('click', function(){ $('chgModal').classList.remove('show'); });
+$('chgBtn').addEventListener('click', function(){
+  var b=this; b.disabled=true; msg($('chgMsg'),'送信中…',true);
+  call('chg', {k: KEY, email: $('newEmail').value}, function(res){ b.disabled=false; msg($('chgMsg'),res.msg,res.ok); },
+    function(e){ b.disabled=false; fail($('chgMsg'))(e); });
+});
 $('mNo').addEventListener('click', function(){ $('modal').classList.remove('show'); });
 $('mYes').addEventListener('click', function(){
   var b=this; b.disabled=true;
@@ -232,7 +251,18 @@ $('mYes').addEventListener('click', function(){
 });
 
 (function(){
-  var k = new URLSearchParams(location.search).get('k') || '';
+  var qs = new URLSearchParams(location.search), chg = qs.get('chg') || '';
+  if(chg){
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+    call('chgok', {t: chg}, function(res){
+      var n=$('notice'); n.textContent=res.msg; n.classList.remove('hide'); n.style.color=res.ok?'var(--h3)':'var(--err)';
+      if(res.ok && res.k) store('mkpt', res.k);
+      KEY = store('mkpt') || '';
+      if(!KEY){ show('login'); return; } load();
+    }, function(){ show('login'); msg($('loginMsg'),'通信エラーが起きました'); });
+    return;
+  }
+  var k = qs.get('k') || '';
   if(k){ store('mkpt',k); try{ history.replaceState(null,'',location.pathname); }catch(e){} } else { k = store('mkpt') || ''; }
   KEY = k;
   if(!KEY){ show('login'); return; }
