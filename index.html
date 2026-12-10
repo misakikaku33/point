@@ -3,56 +3,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>ミサキカク毎週公演 ポイントカード</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#1f2a4d;--navy2:#2e3d6b;--pale:#eef1f8;--ink:#1b1e27;--mute:#5d6375;--gold:#c9a227;--ok:#1f7a4d;--err:#b3261e}
+:root{--bg:#04070f;--box:#070c1a;--c1:#1a1a1e;--c2:#2c2c33;--m1:#b8902a;--m2:#f1d98a;--m3:#e6c76a;--h3:#d9c48a;--ink:#ece7d8;--sub:#9ea0aa;--off:#6f7280;--rw:#7a1f35;--rw2:#d08597;--ok:#1f7a4d;--err:#ff8a80}
 *{box-sizing:border-box}
-body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.6 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
-header{background:var(--navy);color:#fff;padding:18px 16px 14px}
-header h1{margin:0;font-size:19px;letter-spacing:.02em}
-header p{margin:2px 0 0;font-size:13px;opacity:.8}
-main{max-width:480px;margin:0 auto;padding:16px}
-.box{background:#fff;border-radius:14px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-h2{font-size:16px;margin:0 0 10px;color:var(--navy)}
-.big{font-size:40px;font-weight:700;color:var(--navy);line-height:1}
-.big small{font-size:16px;font-weight:400;color:var(--mute)}
-.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
-.st{aspect-ratio:1;border-radius:50%;border:2px dashed #b9c0d4;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mute);position:relative}
-.st.on{background:var(--navy);border:2px solid var(--navy);color:#fff;font-weight:700;flex-direction:column;line-height:1.1}
-.st small{font-size:10px;font-weight:400;opacity:.85}
+html{color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Serif JP","Hiragino Mincho ProN",serif}
+header{padding:22px 18px 10px;max-width:480px;margin:0 auto}
+.gold{background:linear-gradient(90deg,var(--m1),var(--m2),var(--m1));-webkit-background-clip:text;background-clip:text;color:transparent}
+header .brand{font-size:13px;letter-spacing:.2em}
+header p{margin:2px 0 0;font-size:12px;color:var(--sub)}
+main{max-width:480px;margin:0 auto;padding:0 14px 24px}
+.box{background:var(--box);border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid #ffffff14}
+h2{font-size:14px;margin:0 0 8px;color:var(--h3);font-weight:500}
+.card{border-radius:16px;padding:18px;margin-bottom:12px;background:linear-gradient(135deg,var(--c1),var(--c2) 60%,var(--c1));border:1px solid color-mix(in srgb,var(--m1) 45%,transparent);box-shadow:inset 0 1px 0 #ffffff22}
+.card .ttl{font-size:12px;letter-spacing:.15em}
+.big{font-size:44px;font-weight:700;line-height:1.1}
+.big small{font-size:14px}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 4px}
+.st{aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--m1) 35%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--off);line-height:1.15;position:relative;overflow:hidden}
+.st.on{background:radial-gradient(circle at 35% 30%,var(--m2),var(--m1) 70%);color:var(--c1);font-weight:700;border:0}
+.st i{font-style:normal;font-size:10px}
+.st em{font-style:normal;font-size:9px}
+.st.rw{border-color:var(--m1);color:var(--rw2);font-weight:700}
+.st.on.rw{color:var(--rw)}
+.st.pop{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+.st.shine{animation:pop .7s cubic-bezier(.2,1.6,.4,1),glow 1.6s .6s 2}
+.st.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff9 50%,transparent 70%);transform:translateX(-120%);animation:sweep 1s .7s 2}
+@keyframes pop{0%{transform:scale(2.2) rotate(-25deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0)}}
+@keyframes sweep{to{transform:translateX(120%)}}
+@keyframes glow{50%{box-shadow:0 0 18px 4px color-mix(in srgb,var(--m2) 70%,transparent)}}
+.meta{font-size:11px;color:var(--sub);margin-top:10px}
+.toast{padding:12px;border-radius:12px;text-align:center;margin-bottom:12px;font-weight:700;animation:tin .5s ease-out;background:var(--box);border:1px solid color-mix(in srgb,var(--m1) 45%,transparent)}
+.toast.win{background:linear-gradient(90deg,var(--m1),var(--m3));color:var(--c1);border:0}
+@keyframes tin{from{transform:translateY(-8px);opacity:0}}
 .hist{list-style:none;margin:0;padding:0}
-.hist li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #e6e9f2;font-size:14px}
-.hist li:last-child{border-bottom:0}
-.hist .d{color:var(--mute);min-width:42px}
-.hist .k{color:var(--navy);font-weight:700;min-width:64px;font-size:12px;padding-top:2px}
-.st.rw::after{content:attr(data-r);position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold);white-space:nowrap;font-weight:700}
-.meta{font-size:13px;color:var(--mute);margin-top:22px}
-input{width:100%;font-size:22px;padding:12px;border:2px solid #c9cfdf;border-radius:10px;letter-spacing:.3em;text-align:center}
+.hist li{display:flex;gap:10px;padding:6px 0;border-top:1px solid #ffffff10;font-size:13px}
+.hist li:first-child{border-top:0}
+.hist .d{color:var(--sub);min-width:42px}
+.hist .k{min-width:72px}
+.hist .n{color:var(--sub)}
+input{width:100%;font:inherit;font-size:18px;padding:10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--m1) 55%,transparent);background:var(--bg);color:#fff;letter-spacing:.3em;text-align:center}
 input[type=email]{font-size:16px;letter-spacing:0;text-align:left}
-input:focus{outline:none;border-color:var(--navy)}
-button{width:100%;min-height:48px;margin-top:10px;font-size:16px;font-weight:700;border:0;border-radius:10px;background:var(--navy);color:#fff;cursor:pointer}
-button.sub{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+input:focus{outline:none;border-color:var(--m2)}
+button{width:100%;min-height:46px;margin-top:8px;padding:0 14px;border-radius:8px;border:0;background:linear-gradient(90deg,var(--m1),var(--m3));color:var(--c1);font-weight:700;font-family:inherit;font-size:15px;cursor:pointer}
+button.sub{background:transparent;color:var(--h3);border:1px solid color-mix(in srgb,var(--m1) 55%,transparent)}
 button:disabled{opacity:.5}
-.msg{margin-top:10px;font-size:14px;min-height:1em}
-.msg.ok{color:var(--ok);font-weight:700}.msg.err{color:var(--err)}
-.rw-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #e4e7ef}
+button.wait{background:#2a2d38;color:var(--sub);font-size:12px;font-weight:500}
+.msg{margin-top:8px;font-size:13px;min-height:1em}
+.msg.ok{color:var(--h3);font-weight:700}.msg.err{color:var(--err)}
+.rw-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid #ffffff14}
 .rw-item:first-child{border-top:0}
-.rw-name{font-weight:700;font-size:18px}
-.rw-sub{font-size:12px;color:var(--mute)}
-.rw-item button{width:auto;padding:0 18px;margin:0}
-.used{background:var(--ok);color:#fff;border-radius:10px;padding:8px 12px;font-size:13px;text-align:right;line-height:1.4}
-.used b{font-size:16px;display:block}
-.tick{display:block;margin-top:4px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-.tick .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:6px;animation:blink 1s infinite}
+.rw-name{font-size:16px}
+.rw-sub{font-size:11px;color:var(--sub)}
+.rw-item button{width:auto;margin:0;min-height:40px}
+.used{background:var(--ok);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;text-align:right;line-height:1.4}
+.used b{font-size:14px;display:block}
+.tick{display:block;margin-top:2px;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.tick .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:5px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.15}}
-.used.old{background:var(--mute)}
-.modal{position:fixed;inset:0;background:rgba(20,25,45,.6);display:none;align-items:center;justify-content:center;padding:20px}
+.used.old{background:#444955}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
-.modal .box{max-width:400px;width:100%}
-.hint{font-size:13px;color:var(--mute)}
+.modal .box{max-width:400px;width:100%;border-color:color-mix(in srgb,var(--m1) 45%,transparent)}
+.hint{font-size:11px;color:var(--sub)}
+.foot{font-size:11px;color:var(--sub);text-align:center}
 .hide{display:none}
+@media(prefers-reduced-motion:reduce){.st.pop,.st.shine,.st.shine::after,.toast,.tick .dot{animation:none}}
 </style></head>
 <body>
-<header><h1>ミサキカク毎週公演</h1><p>ポイントカード</p></header>
+<header><div class="brand gold">MISAKIKAKU MEMBERS</div><p>ミサキカク毎週公演 ポイントカード</p></header>
 <main>
   <div id="loading" class="box">読み込み中…</div>
 
@@ -68,29 +89,30 @@ button:disabled{opacity:.5}
 
   <section id="card" class="hide">
     <div class="box">
-      <h2>今のポイント</h2>
-      <div class="big"><span id="pt">0</span> <small>/ 8 pt</small></div>
-      <div class="stamps" id="stamps"></div>
-      <div class="meta" id="meta"></div>
-    </div>
-    <div class="box">
-      <h2>今日のコードを入れる</h2>
-      <p class="hint">受付の掲示にある数字を入れてください。入れられるのは公演当日中だけです。</p>
+      <h2>今日のコード</h2>
       <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="off">
       <button id="codeBtn">ポイントをもらう</button>
       <div id="codeMsg" class="msg"></div>
+      <p class="hint">受付の掲示にある数字を入れてください。入れられるのは当日中だけです。</p>
     </div>
+    <div class="card">
+      <div class="ttl gold">POINT CARD</div>
+      <div class="big gold"><span id="pt">0</span> <small>/ 8 pt</small></div>
+      <div class="stamps" id="stamps"></div>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div id="toast"></div>
     <div class="box">
       <h2>特典</h2>
       <div id="rewards"></div>
       <div id="rwMsg" class="msg"></div>
-      <p class="hint">特典は毎週公演でのみ使えます（1回のお会計で1枚まで）。</p>
+      <p class="hint">特典は次回の来場から使えます。毎週公演でのみ使えます（1回のお会計で1枚まで）。</p>
     </div>
     <div class="box">
       <h2>参加の記録</h2>
       <ul class="hist" id="hist"></ul>
     </div>
-    <p class="hint">このページをブックマークやホーム画面に追加しておくと便利です。</p>
+    <p class="foot">このページをブックマークやホーム画面に追加しておくと便利です。</p>
   </section>
 </main>
 
@@ -105,6 +127,7 @@ button:disabled{opacity:.5}
 (function(){
 var CFG = {"rewards":[{"pt":2,"name":"700円引き"},{"pt":5,"name":"1,000円引き"},{"pt":8,"name":"1,500円引き"}],"cycle":8,"digits":6};
 var KEY = '';
+var justGot = 0;
 var API = 'https://script.google.com/macros/s/AKfycbzPxPtsatEQF8SVptnBtMrdV3PcBm2WSf1kfAT2t1RvY8fXOlnUXrbhVcaa3M38Qrlpyw/exec';
 function call(action, params, ok, ng){
   var q = '?api=' + encodeURIComponent(action);
@@ -125,22 +148,25 @@ function render(c){
   $('pt').textContent = c.pt;
   var rwAt = {}; CFG.rewards.forEach(function(r){ rwAt[r.pt]=r.name; });
   var h=''; for(var i=1;i<=CFG.cycle;i++){
-    var sd = (c.stampDates||[])[i-1];
-    h += '<div class="st'+(i<=c.pt?' on':'')+(rwAt[i]?' rw':'')+'" data-r="'+esc(rwAt[i]||'')+'">'+i+(i<=c.pt&&sd?'<small>'+esc(md(sd))+'</small>':'')+'</div>';
+    var sd = (c.stampDates||[])[i-1], fx = (i===justGot) ? (rwAt[i]?' shine':' pop') : '';
+    h += '<div class="st'+(i<=c.pt?' on':'')+(rwAt[i]?' rw':'')+fx+'">'+i+(i<=c.pt&&sd?'<i>'+esc(md(sd))+'</i>':'')+(rwAt[i]?'<em>'+esc(rwAt[i].replace(/き$/,''))+'</em>':'')+'</div>';
   }
+  justGot = 0;
   $('stamps').innerHTML = h;
   var hs = c.history||[];
   $('hist').innerHTML = hs.length ? hs.map(function(x){
-    return '<li><span class="d">'+esc(md(x.date))+'</span><span class="k">'+esc(x.kind)+'</span><span>'+esc(x.name===x.kind?'':x.name)+'</span></li>';
+    return '<li><span class="d">'+esc(md(x.date))+'</span><span class="k">'+esc(x.kind)+'</span><span class="n">'+esc(x.name===x.kind?'':x.name)+'</span></li>';
   }).join('') : '<li class="hint">まだ記録はありません</li>';
-  $('meta').textContent = c.lastVisit ? ('最後の来場：'+c.lastVisit+'　有効期限：'+c.expire+'まで（来場で延長）') : 'まだ来場の記録はありません';
+  $('meta').textContent = c.lastVisit ? ('有効期限 '+c.expire.replace(/-/g,'/')+'（来場で延長）') : 'まだ来場の記録はありません';
   var list = c.rewards.filter(function(r){ return r.state==='未使用' || r.state==='使用済み'; });
   if(!list.length){ $('rewards').innerHTML='<p class="hint">2pt・5pt・8ptで特典がもらえます。</p>'; return; }
   $('rewards').innerHTML = list.map(function(r){
     var right = r.state==='未使用'
-      ? '<button data-id="'+esc(r.id)+'" data-name="'+esc(r.name)+'">使う</button>'
+      ? (r.readyMs && Date.now() < Number(r.readyMs)
+        ? '<button class="wait" disabled>次回の来場から</button>'
+        : '<button data-id="'+esc(r.id)+'" data-name="'+esc(r.name)+'">使う</button>')
       : '<div class="used"><b>使用済み</b>'+esc(r.used)+(r.usedMs?'<span class="tick" data-ms="'+Number(r.usedMs)+'"></span>':'')+'</div>';
-    return '<div class="rw-item"><div><div class="rw-name">'+esc(r.name)+'</div><div class="rw-sub">'+esc(r.got)+' に獲得</div></div>'+right+'</div>';
+    return '<div class="rw-item"><div><div class="rw-name">'+esc(r.name)+'</div><div class="rw-sub">'+esc(md(r.got))+' に獲得</div></div>'+right+'</div>';
   }).join('');
   tick();
 }
@@ -174,9 +200,19 @@ $('codeBtn').addEventListener('click', function(){
   var b=this, code=$('code').value.replace(/\D/g,'');
   if(code.length!==CFG.digits){ msg($('codeMsg'),CFG.digits+'桁の数字を入れてください'); return; }
   b.disabled=true; msg($('codeMsg'),'確認中…',true);
+  var before = Number($('pt').textContent)||0;
   call('code', {k: KEY, code: code}, function(res){
-    b.disabled=false; msg($('codeMsg'),res.msg,res.ok);
-    if(res.ok){ $('code').value=''; render(res.card); }
+    b.disabled=false;
+    if(!res.ok){ msg($('codeMsg'),res.msg,false); return; }
+    msg($('codeMsg'),'');
+    $('code').value='';
+    var now = res.card.pt, got = now > before ? now : (before + 1);
+    var rw = null; CFG.rewards.forEach(function(x){ if(x.pt===got) rw=x.name; });
+    justGot = now > before ? now : 0;
+    $('toast').innerHTML = rw
+      ? '<div class="toast win">🎉 '+esc(rw)+'の特典をゲット！<br><small>次回の来場から使えます</small></div>'
+      : '<div class="toast">'+esc(res.msg)+'</div>';
+    render(res.card);
   }, function(e){ b.disabled=false; fail($('codeMsg'))(e); });
 });
 
