@@ -98,7 +98,7 @@ button.wait{background:#2a2d38;color:var(--sub);font-size:12px;font-weight:500}
   </section>
 
   <section id="card" class="hide">
-    <div id="kankei" class="kankei hide"><b>関係者</b><span class="kt" id="kt"></span><small>受付でこの画面を見せると関係者価格になります</small></div>
+    <div id="kankei" class="kankei hide"><b>関係者</b><span class="kt" id="kt"></span><small id="kmsg">受付でこの画面を見せると関係者価格になります</small></div>
     <div class="box">
       <h2>今日のコード</h2>
       <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="off">
@@ -167,6 +167,7 @@ function md(d){ var p=String(d).split('-'); return p.length===3 ? Number(p[1])+'
 function render(c){
   $('pt').textContent = c.pt;
   $('kankei').classList.toggle('hide', !c.kankei);
+  $('kmsg').textContent = (new Date() < new Date('2027-03-01T00:00:00+09:00')) ? '2027年3月から、受付でこの画面を見せると関係者価格になります' : '受付でこの画面を見せると関係者価格になります';
   var rwAt = {}; CFG.rewards.forEach(function(r){ rwAt[r.pt]=r.name; });
   var h=''; for(var i=1;i<=CFG.cycle;i++){
     var sd = (c.stampDates||[])[i-1], fx = (i===justGot) ? (rwAt[i]?' shine':' pop') : '';
