@@ -44,6 +44,8 @@ h2{font-size:14px;margin:0 0 8px;color:var(--h3);font-weight:500}
 .hist .d{color:var(--sub);min-width:42px}
 .hist .k{min-width:72px}
 .hist .n{color:var(--sub)}
+.hist li.cx{opacity:.5}
+.hist li.cx .n{text-decoration:line-through}
 input{width:100%;font:inherit;font-size:18px;padding:10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--m1) 55%,transparent);background:var(--bg);color:#fff;letter-spacing:.3em;text-align:center}
 input[type=email]{font-size:16px;letter-spacing:0;text-align:left}
 input:focus{outline:none;border-color:var(--m2)}
@@ -167,7 +169,7 @@ function render(c){
   $('stamps').innerHTML = h;
   var hs = c.history||[];
   $('hist').innerHTML = hs.length ? hs.map(function(x){
-    return '<li><span class="d">'+esc(md(x.date))+'</span><span class="k">'+esc(x.kind)+'</span><span class="n">'+esc(x.name===x.kind?'':x.name)+'</span></li>';
+    return '<li'+(x.canceled?' class="cx"':'')+'><span class="d">'+esc(md(x.date))+'</span><span class="k">'+esc(x.kind)+'</span><span class="n">'+esc(x.name===x.kind?'':x.name)+'</span></li>';
   }).join('') : '<li class="hint">まだ記録はありません</li>';
   $('meta').textContent = c.lastVisit ? ('有効期限 '+c.expire.replace(/-/g,'/')+'（来場で延長）') : 'まだ来場の記録はありません';
   var list = c.rewards.filter(function(r){ return r.state==='未使用' || r.state==='使用済み'; });
