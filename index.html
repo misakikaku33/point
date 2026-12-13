@@ -74,7 +74,12 @@ button.wait{background:#2a2d38;color:var(--sub);font-size:12px;font-weight:500}
 .hide{display:none}
 .foot a{color:var(--sub)}
 .notice{margin-bottom:12px}
-@media(prefers-reduced-motion:reduce){.st.pop,.st.shine,.st.shine::after,.toast,.tick .dot{animation:none}}
+.kankei{border-radius:12px;padding:12px 16px;margin-bottom:12px;background:linear-gradient(90deg,var(--m1),var(--m2),var(--m1));color:#1a1408;text-align:center;box-shadow:0 0 14px color-mix(in srgb,var(--m2) 35%,transparent)}
+.kankei b{display:block;font-size:22px;letter-spacing:.3em;font-weight:700}
+.kankei .kt{display:block;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.kankei .kt .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1a1408;margin-right:5px;animation:blink 1s infinite}
+.kankei small{display:block;font-size:11px}
+@media(prefers-reduced-motion:reduce){.st.pop,.st.shine,.st.shine::after,.toast,.tick .dot,.kankei .kt .dot{animation:none}}
 </style></head>
 <body>
 <header><div class="brand gold">MISAKIKAKU MEMBERS</div><p>ミサキカク毎週公演 ポイントカード</p></header>
@@ -93,6 +98,7 @@ button.wait{background:#2a2d38;color:var(--sub);font-size:12px;font-weight:500}
   </section>
 
   <section id="card" class="hide">
+    <div id="kankei" class="kankei hide"><b>関係者</b><span class="kt" id="kt"></span><small>受付でこの画面を見せると関係者価格になります</small></div>
     <div class="box">
       <h2>今日のコード</h2>
       <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="off">
@@ -160,6 +166,7 @@ function fail(el){ return function(e){ msg(el,'通信エラーが起きました
 function md(d){ var p=String(d).split('-'); return p.length===3 ? Number(p[1])+'/'+Number(p[2]) : d; }
 function render(c){
   $('pt').textContent = c.pt;
+  $('kankei').classList.toggle('hide', !c.kankei);
   var rwAt = {}; CFG.rewards.forEach(function(r){ rwAt[r.pt]=r.name; });
   var h=''; for(var i=1;i<=CFG.cycle;i++){
     var sd = (c.stampDates||[])[i-1], fx = (i===justGot) ? (rwAt[i]?' shine':' pop') : '';
@@ -189,6 +196,7 @@ function render(c){
 function pad2(n){ return (n<10?'0':'')+n; }
 function tick(){
   var now=new Date(), els=document.querySelectorAll('.tick');
+  if($('kt')) $('kt').innerHTML='<span class="dot"></span>いま '+pad2(now.getHours())+':'+pad2(now.getMinutes())+':'+pad2(now.getSeconds());
   for(var i=0;i<els.length;i++){
     var el=els[i], sec=Math.max(0,Math.floor((now.getTime()-Number(el.getAttribute('data-ms')))/1000)), box=el.parentNode;
     if(sec>=600){ el.innerHTML='使ってから10分以上たっています'; box.classList.add('old'); continue; }
